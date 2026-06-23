@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(cd \"D:/Programming/ReachMyPC\" && head -c 200 ReachMyPC.py | grep -c \"_log\" ; echo \"---\" ; ls -la dist/ReachMyPC.exe 2>/dev/null && stat -c '%y' dist/ReachMyPC.exe 2>/dev/null)",
+      "PowerShell(Get-ChildItem \"D:\\\\Programming\\\\ReachMyPC\\\\cloudflared.exe\" -ErrorAction SilentlyContinue | Select-Object Name, Length; if \\(-not \\(Test-Path \"D:\\\\Programming\\\\ReachMyPC\\\\cloudflared.exe\"\\)\\) { \"cloudflared.exe NOT found next to build.bat\" })",
+      "PowerShell(Copy-Item \"C:\\\\Program Files \\(x86\\)\\\\cloudflared\\\\cloudflared.exe\" \"D:\\\\Programming\\\\ReachMyPC\\\\cloudflared.exe\" -Force; Get-ChildItem \"D:\\\\Programming\\\\ReachMyPC\\\\cloudflared.exe\" | Select-Object Name, @{N='MB';E={[math]::Round\\($_.Length/1MB,1\\)}})",
+      "Bash(python -c \"import ast; ast.parse\\(open\\('ReachMyPC.py',encoding='utf-8'\\).read\\(\\)\\); print\\('OK syntax'\\)\")",
+      "Bash(python -c \"from PIL import Image; im=Image.open\\('ReachMyPC.png'\\); print\\('size',im.size,'mode',im.mode\\)\")",
+      "PowerShell(python -c \"from PIL import Image; im=Image.open\\(r'D:\\\\Programming\\\\ReachMyPC\\\\ReachMyPC.ico'\\); print\\('ICO embedded sizes:', sorted\\(im.info.get\\('sizes', []\\)\\)\\)\")"
+    ]
+  }
+}

@@ -1,0 +1,25 @@
+# PyInstaller build output
+/build/
+/dist/
+*.spec
+
+# Bundled tunnel binary (download separately before building)
+cloudflared.exe
+
+# Runtime / diagnostics
+ReachMyPC.log
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+env/
+
+# OS / editor cruft
+Thumbs.db
+desktop.ini
+.DS_Store
+.vscode/
+.idea/
